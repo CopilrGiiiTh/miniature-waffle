@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shrinkray — Private Image Compressor & Converter</title>
+<meta name="description" content="Compress, convert and resize images right in your browser. JPEG, PNG, WebP & AVIF. 100% private — nothing is uploaded to any server. Free and open source." />
+<meta name="theme-color" content="#0c0f17" />
+
+<!-- Open Graph / social -->
+<meta property="og:title" content="Shrinkray — Private Image Compressor & Converter" />
+<meta property="og:description" content="Compress, convert and resize images right in your browser. 100% private — nothing leaves your device." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+    </span>
+    <span class="brand-name">Shrinkray</span>
+  </div>
+  <nav class="header-links">
+    <a href="https://github.com/CopilrGiiiTh/shrinkray" target="_blank" rel="noopener">GitHub</a>
+    <span class="badge-private">🔒 100% private</span>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Compress &amp; convert images <span class="accent">without uploading them</span></h1>
+    <p class="sub">Drag in your photos and screenshots. Everything is processed locally in your browser — no servers, no accounts, no limits. Shrink file sizes by up to 90% and convert between JPEG, PNG, WebP and AVIF.</p>
+  </section>
+
+  <section id="drop" class="dropzone" tabindex="0" aria-label="Drop images here or click to browse">
+    <input id="file-input" type="file" accept="image/*" multiple hidden />
+    <div class="dz-inner">
+      <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <p class="dz-title">Drop images here or <span class="link">browse</span></p>
+      <p class="dz-hint">JPEG · PNG · WebP · GIF · BMP — up to dozens at once</p>
+    </div>
+  </section>
+
+  <section id="controls" class="controls" hidden>
+    <div class="control">
+      <label for="format">Output format</label>
+      <select id="format">
+        <option value="image/webp">WebP (best size)</option>
+        <option value="image/jpeg">JPEG</option>
+        <option value="image/png">PNG (lossless)</option>
+        <option value="image/avif">AVIF (smallest, slower)</option>
+        <option value="original">Keep original</option>
+      </select>
+    </div>
+    <div class="control" id="quality-control">
+      <label for="quality">Quality <span id="quality-val">80</span>%</label>
+      <input id="quality" type="range" min="10" max="100" value="80" />
+    </div>
+    <div class="control">
+      <label for="maxdim">Max width/height (px)</label>
+      <input id="maxdim" type="number" min="0" placeholder="0 = keep original" />
+    </div>
+    <div class="control control-actions">
+      <button id="download-all" class="btn btn-ghost" disabled>Download all (.zip)</button>
+      <button id="clear" class="btn btn-ghost">Clear</button>
+    </div>
+  </section>
+
+  <section id="summary" class="summary" hidden>
+    <span id="summary-text"></span>
+  </section>
+
+  <section id="results" class="results"></section>
+</main>
+
+<footer class="site-footer">
+  <p>Made with ❤️ &amp; <a href="https://viktor.com" target="_blank" rel="noopener">Viktor</a>. Open source under MIT. Your images never leave this tab.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
